@@ -47,3 +47,7 @@ github_username: chaincodelabs
 #   - vendor/cache/
 #   - vendor/gems/
 #   - vendor/ruby/
+
+# Show the ₿OSS Challenge banner above the navigation on every page.
+# Set to false once applications close on December 31.
+boss_banner: true

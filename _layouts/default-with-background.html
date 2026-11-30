@@ -11,7 +11,8 @@
     />
     <title>{{ page.title }}</title>
   </head>
-  <body class="background-image">
+  <body class="background-image{% if site.boss_banner %} has-boss-banner{% endif %}">
+    {% if site.boss_banner %}{% include boss-banner.html %}{% endif %}
     {% include navigation.html %}
     <main>{{ content }}</main>
   </body>
