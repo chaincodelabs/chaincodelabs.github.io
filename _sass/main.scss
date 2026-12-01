@@ -1125,3 +1125,96 @@ header {
     }
   }
 }
+
+/* ₿OSS Challenge banner (_includes/boss-banner.html), colors and type from the
+   ₿OSS brand guide. Shown when `boss_banner` is set in _config.yml. */
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url(/assets/fonts/IBMPlexMono-Medium.ttf);
+  font-weight: 500;
+}
+
+$boss-night: #0b0e12;
+$boss-contour: #232c36;
+$boss-fog: #e6eaef;
+$boss-orange: #f7931a;
+$boss-orange-hover: #ffa436;
+
+.has-boss-banner {
+  --boss-banner-h: 3rem;
+  padding-top: var(--boss-banner-h);
+
+  // Everything pinned to the top of the viewport moves down below the banner.
+  header,
+  input ~ nav {
+    top: var(--boss-banner-h);
+  }
+  .nav-items label {
+    top: calc(30px + var(--boss-banner-h));
+  }
+  input:checked ~ nav {
+    height: calc(100% - var(--boss-banner-h));
+  }
+}
+
+.boss-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: var(--boss-banner-h);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 0 1rem;
+  background: $boss-night;
+  border-bottom: 1px solid $boss-contour;
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: $boss-fog;
+  text-decoration: none;
+  white-space: nowrap;
+
+  .boss-banner-logo {
+    height: 1.1rem;
+    width: auto;
+    // The only one-line logo is black; the no-year file inverts cleanly to white.
+    filter: invert(1);
+  }
+  .boss-banner-text {
+    font-family: "IBM Plex Mono", monospace;
+  }
+  .boss-banner-short {
+    display: none;
+  }
+  .boss-banner-cta {
+    font-family: "IBM Plex Mono", monospace;
+    color: $boss-orange;
+  }
+  &:hover .boss-banner-cta {
+    color: $boss-orange-hover;
+    text-decoration: underline;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .boss-banner {
+    gap: 0.75rem;
+    font-size: 0.75rem;
+    .boss-banner-logo {
+      height: 0.8rem;
+    }
+    .boss-banner-long,
+    .boss-banner-cta {
+      display: none;
+    }
+    .boss-banner-short {
+      display: inline;
+      color: $boss-orange;
+    }
+  }
+}

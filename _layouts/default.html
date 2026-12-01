@@ -19,7 +19,8 @@
     {% endif %}
     <title>{{ page.title }}</title>
   </head>
-  <body>
+  <body{% if site.boss_banner %} class="has-boss-banner"{% endif %}>
+    {% if site.boss_banner %}{% include boss-banner.html %}{% endif %}
     {% include navigation.html %}
     <main>{{ content }}</main>
   </body>
